@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="header-wrapper">
+      <div class="score-box">
+        <p class="title-line">ROCK</p>
+        <p class="title-line">PAPER</p>
+        <p class="title-line">SCISSORS</p>
+      </div>
+      <div class="scores">
+        <div class="score">
+          <p>Computer</p>
+          <h1 id="computer-score">0</h1>
+        </div>
+        <div class="score">
+          <p>You</p>
+          <h1 id="user-score">0</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Board -->
+    <div class="game" id="game-board">
+      <div class="choice" id="rock" onclick="playGame('rock')">✊🏿</div>
+      <div class="choice" id="paper" onclick="playGame('paper')">✋🏿</div>
+      <div class="choice" id="scissors" onclick="playGame('scissors')">✌🏿</div>
+
+    </div>
+
+    <!-- Result -->
+    <div class="result-container hidden" id="result-screen">
+      <div class="picked">
+        <p>YOU PICKED</p>
+        <div id="user-pick"></div>
+      </div>
+      <div class="result-text">
+        <h1 id="result-message"></h1>
+      </div>
+      <div class="picked">
+        <p>PC PICKED</p>
+        <div id="computer-pick"></div>
+      </div>
+    </div>
+
+    <!-- Hurray Screen -->
+    <div class="hurray hidden" id="hurray-screen">
+      <div class="celebration">
+        <div class="stars">
+          <img src="assets/star.svg" alt="star" class="star star1" />
+          <img src="assets/star.svg" alt="star" class="star star2" />
+          <img src="assets/star.svg" alt="star" class="star star3" />
+        </div>
+        <img src="assets/trophy.svg" alt="Trophy" class="trophy" />
+        <h1>HURRAY!!</h1>
+        <p>YOU WON THE GAME</p>
+        <button onclick="hideHurray()">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <button class="rules-btn" onclick="toggleRules()">RULES</button>
+    <button class="next-btn hidden" id="next-btn" onclick="goToHurray()">NEXT</button>
+
+    <!-- Rules Popup -->
+    <!-- Rules Popup -->
+<div class="rules-popup hidden" id="rules-popup">
+  <div class="popup">
+    <span class="close-btn" onclick="toggleRules()">&times;</span>
+    <h3>Game Rules</h3>
+    <ul>
+      <li>Rock beats scissors, scissors beat paper, and paper beats rock.</li>
+      <li>Agree ahead of time whether you’ll count “rock, paper, scissors, shoot” or “rock, paper, scissors.”</li>
+      <li>Use rock, paper, scissors to settle minor decisions or simply play to pass the time.</li>
+      <li>If both players lay down the same hand, each player lays down another hand.</li>
+    </ul>
+  </div>
+</div>
+</main>
+  <script src="script.js"></script>
+</body>
+</html>
